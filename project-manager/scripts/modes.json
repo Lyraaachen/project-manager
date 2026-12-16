@@ -1,0 +1,5 @@
+{
+  "light": {"name":"轻量","level":"运行、进度和验证合为一条","documents":["README.md"],"kinds":["progress","other"]},
+  "standard": {"name":"标准","level":"进度、测试、决策及证据","documents":["README.md","AGENTS.md","docs/PRD.md"],"kinds":["progress","test","decision","evidence","other"]},
+  "portfolio": {"name":"作品集","level":"标准内容及本人确认的学习、贡献和展示素材","documents":["README.md","AGENTS.md","docs/PRD.md"],"kinds":["progress","test","decision","evidence","learning","contribution","other"]}
+}

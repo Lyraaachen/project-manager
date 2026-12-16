@@ -1,0 +1,7 @@
+interface:
+  display_name: "项目管理助手"
+  short_description: "建项目、接手和恢复进度。已管理项目中修 Bug、改页面或子目录文件也先确认需求"
+  default_prompt: "请用 $project-manager 接手当前项目，先说说你理解的需求、预期效果和验收方法，等我确认后再开发。"
+
+policy:
+  allow_implicit_invocation: true
