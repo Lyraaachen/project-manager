@@ -1,12 +1,12 @@
-# Project Manager for Codex
+# Project Manager
 
 **English** · [简体中文](#简体中文)
 
-**An AI project management assistant for solo developers.** You decide what to build and when it’s ready. As you work, Codex helps you plan and set up the project, track progress and keep the docs up to date.
+**An AI project management assistant for solo developers.** You decide what to build and when it’s ready. As you work, Project Manager helps you plan and set up the project, track progress and keep the docs up to date.
 
 > **You**　“I’ve been working on something else for two weeks. Where did we get to?”
 >
-> **Codex**　“The importer now skips duplicate rows. The tests passed on small files. We haven’t tried the full dataset yet. You put the progress bar on hold. I’d test a full import next.”
+> **Assistant**　“The importer now skips duplicate rows. The tests passed on small files. We haven’t tried the full dataset yet. You put the progress bar on hold. I’d test a full import next.”
 
 With ongoing notes, you can pick up a project in a new chat. Later, the same notes can help you explain a technical decision, show how you fixed a bug or describe your contribution in an interview.
 
@@ -14,11 +14,11 @@ With ongoing notes, you can pick up a project in a new chat. Later, the same not
 
 ## What it helps with
 
-| Your question | How Codex helps |
+| Your question | How the assistant helps |
 | --- | --- |
 | What’s worth building first? | Clarifies who it’s for, weighs up technical options and plans a first version you can test. |
 | How do I get started? | Sets up a new project or checks the code, dependencies, docs and uncommitted changes in an existing one. |
-| Has Codex understood me? | Describes the intended behaviour, scope and checks before coding. You can change the plan or approve part of it. |
+| Has the assistant understood me? | Describes the intended behaviour, scope and checks before coding. You can change the plan or approve part of it. |
 | Are we on track? | Breaks requirements into tasks and milestones. Tracks results, blockers and the next step on the current branch. |
 | What still needs testing? | Checks each requirement against the evidence, including failures, fixes and gaps. You sign off the milestone. |
 | Which docs have fallen behind? | Drafts progress notes and specific edits to outdated instructions. You can review several tasks together. |
@@ -27,17 +27,17 @@ With ongoing notes, you can pick up a project in a new chat. Later, the same not
 
 ## Get started
 
-On macOS you’ll need Codex and Python 3.9 or later. The skill uses the Python standard library. New Python projects use `uv` and a local `.venv`. Web starters use Node.js. Existing projects keep their own tools.
+On macOS you’ll need Python 3.9 or later and an AI assistant that can load [Agent Skills](https://agentskills.io/home), read and write project files and run local scripts. The skill uses the Python standard library. New Python projects use `uv` and a local `.venv`. Web starters use Node.js. Existing projects keep their own tools.
 
 1. On GitHub, choose **Code → Download ZIP** and unzip it. Find the inner `project-manager` folder containing `SKILL.md`, `agents/`, `references/` and `scripts/`.
-2. Run `mkdir -p ~/.agents/skills` in Terminal. In Finder, press **⇧⌘G**, enter `~/.agents/skills/` and copy the whole `project-manager` folder there. See [where Codex looks for skills](https://developers.openai.com/codex/skills/).
-3. Open your project folder in Codex. In a new chat, type `$`, select `project-manager` and add your request. Restart Codex if the skill doesn’t appear.
+2. Follow your assistant’s installation instructions for the whole `project-manager` folder. If it uses `~/.agents/skills/`, run `mkdir -p ~/.agents/skills` in Terminal, then press **⇧⌘G** in Finder, enter `~/.agents/skills/` and copy the folder there.
+3. Open your project folder in your AI tool. In a new chat, select or name the `project-manager` skill and add your request. If the skill doesn’t appear, restart the tool.
 
-If Codex already recognises a copy installed under `~/.codex/skills/`, there’s no need to install it again. Back up your copy before upgrading.
+If your assistant already recognises the skill, there’s no need to install it again. Back up your copy before upgrading.
 
-**No global rule needed.** Mention `$project-manager` when starting a task or returning in a new chat. You can reply normally as you work. Codex can miss the skill on its own, especially for a small edit. For frequent use, try the [optional global rule](#optional-global-rule).
+**No global rule needed.** Invoke the skill explicitly when starting a task or returning in a new chat. The examples use `$project-manager`. Use your tool’s own syntax if it differs. You can reply normally as you work. Automatic selection can miss small edits. For frequent use, try the [optional global rule](#optional-global-rule).
 
-| Try it | Send one of these in Codex |
+| Try it | Send one of these to your assistant |
 | --- | --- |
 | Start in an empty folder | `$project-manager Help me plan a tool to organise photos by month. Leave the originals untouched.` |
 | Take over a project | `$project-manager How do I run this site? Check what works and what’s missing. Don’t edit anything yet.` |
@@ -45,7 +45,7 @@ If Codex already recognises a copy installed under `~/.codex/skills/`, there’s
 
 ### Set up a project
 
-Codex recommends a mode and asks for three choices.
+Project Manager recommends a mode and asks for three choices.
 
 | Setting | Options |
 | --- | --- |
@@ -64,9 +64,9 @@ flowchart LR
     A[Plan] --> B[Set up or take over] --> C[Build and track] --> D[Test and document] --> E[Reflect and share]
 ```
 
-**How far have we got?** With ongoing notes, Codex saves task results, checks and outstanding work locally. You can ask for progress even if you haven’t reviewed a single document.
+**How far have we got?** With ongoing notes, Project Manager saves task results, checks and outstanding work locally. You can ask for progress even if you haven’t reviewed a single document.
 
-**When do the docs change?** You choose the initial files. Later, Codex drafts updates as needed. In Standard mode, for example, approving the first progress note creates `docs/PROGRESS.md` if there’s no existing log. New entries go in the same file.
+**When do the docs change?** You choose the initial files. Later, Project Manager drafts updates as needed. In Standard mode, for example, approving the first progress note creates `docs/PROGRESS.md` if there’s no existing log. New entries go in the same file.
 
 | Stage | File or folder | What goes in it |
 | --- | --- | --- |
@@ -80,15 +80,15 @@ flowchart LR
 | Archive evidence | `docs/evidence/` | Approved summaries of checks, examples and results. Screenshots and other attachments need permission. |
 | Build a portfolio | `docs/LEARNING.md`, `docs/CONTRIBUTIONS.md` | Lessons, decisions and your part in the work, checked with you first. |
 
-Codex reuses equivalent files. **Light** combines progress, usage and checks in the README or an existing log. **Standard** separates progress, tests and decisions as needed. **Portfolio** adds learning and contributions. A small change, such as renaming a button, can fit in one note in any mode.
+Project Manager reuses equivalent files. **Light** combines progress, usage and checks in the README or an existing log. **Standard** separates progress, tests and decisions as needed. **Portfolio** adds learning and contributions. A small change, such as renaming a button, can fit in one note in any mode.
 
 ### From a finished feature to updated docs
 
-With ongoing notes enabled, Codex saves the results locally. When the feature looks ready, it asks once.
+With ongoing notes enabled, Project Manager saves the results locally. When the feature looks ready, it asks once.
 
-> **Codex**　“All 12 Excel export tests passed, including the one for filenames with accents. Is the export feature finished? If so, I’ll put together the proposed documentation changes for you to review.”
+> **Assistant**　“All 12 Excel export tests passed, including the one for filenames with accents. Is the export feature finished? If so, I’ll put together the proposed documentation changes for you to review.”
 
-If you ask for a fix, Codex keeps working and holds off on the list. **Once you confirm it’s finished**, Codex prepares the list without another prompt. If you’ve already said so, it skips the question. The project docs stay as they are until you approve the wording.
+If you ask for a fix, Project Manager keeps working and holds off on the list. **Once you confirm it’s finished**, Project Manager prepares the list without another prompt. If you’ve already said so, it skips the question. The project docs stay as they are until you approve the wording.
 
 For example, here are **three proposed edits** based on a separate task to improve product search.
 
@@ -100,7 +100,7 @@ For example, here are **three proposed edits** based on a separate task to impro
 
 > **You**　“Approve 1. I’ll edit 2 myself. Leave 3 for later.”
 
-Only the progress log changes. Codex checks the saved text and removes its temporary draft. Edit in chat or Markdown, review the changes and approve, defer or reject each item. The same list is there if you’d rather review everything at the end of the day.
+Only the progress log changes. Project Manager checks the saved text and removes its temporary draft. Edit in chat or Markdown, review the changes and approve, defer or reject each item. The same list is there if you’d rather review everything at the end of the day.
 
 ## Everyday examples
 
@@ -110,25 +110,25 @@ Each example stands on its own.
 
 > **You**　“Offer free delivery on orders of £50 or more after discounts.”
 >
-> **Codex**　“I’ll check that the basket and checkout agree. Delivery should still cost extra at £49.99 and be free at £50. Refunds stay as they are. Shall I go ahead?”
+> **Assistant**　“I’ll check that the basket and checkout agree. Delivery should still cost extra at £49.99 and be free at £50. Refunds stay as they are. Shall I go ahead?”
 
-Codex waits for your approval in every mode. Routine fixes and retests stay within the agreed scope. A change of scope needs a fresh decision.
+Project Manager waits for your approval in every mode. Routine fixes and retests stay within the agreed scope. A change of scope needs a fresh decision.
 
 **Checking progress**
 
 > **You**　“What’s left in the first milestone?”
 >
-> **Codex**　“You’ve signed off four of six tasks. Password reset is ready to try. Email delivery is blocked until we have a test account.”
+> **Assistant**　“You’ve signed off four of six tasks. Password reset is ready to try. Email delivery is blocked until we have a test account.”
 
 **Checking a milestone**
 
 > **You**　“Can I sign off uploads?”
 >
-> **Codex**　“Valid files uploaded and unsupported formats were rejected. The log shows a timeout at 100 MB. Mobile browsers still need testing.”
+> **Assistant**　“Valid files uploaded and unsupported formats were rejected. The log shows a timeout at 100 MB. Mobile browsers still need testing.”
 
 **Preparing a commit**
 
-> **Codex**　“On `main`, I’d commit `login.html` and `tests/login.test.js` as ‘Fix the name field on the login form’. I’d leave the sample data out. Would you like to change the files or the message?”
+> **Assistant**　“On `main`, I’d commit `login.html` and `tests/login.test.js` as ‘Fix the name field on the login form’. I’d leave the sample data out. Would you like to change the files or the message?”
 
 You can edit commit messages, tags and release notes. Creating a repository, committing, pushing, tagging and publishing each need your approval.
 
@@ -136,29 +136,29 @@ You can edit commit messages, tags and release notes. Creating a repository, com
 
 > **You**　“What could I talk about in an interview?”
 >
-> **Codex**　“The booking test shows two requests for the last seat and only one booking. Did you design the locking rule, write the test or review the AI-generated code?”
+> **Assistant**　“The booking test shows two requests for the last seat and only one booking. Did you design the locking rule, write the test or review the AI-generated code?”
 
 **Project reviews** · Ask for a daily, weekly or monthly summary of results, decisions and outstanding work. It stays in chat unless you ask to add it to the review list.
 
 ## Returning to a project
 
-Open the **same local folder and branch** and mention `$project-manager`. With ongoing notes, Codex checks the agreed scope, saved results and current files. It flags changes it can’t account for, checks that tests still apply and picks up unfinished work. Deferred tasks stay on hold.
+Open the **same local folder and branch** and invoke `project-manager`. With ongoing notes, the assistant checks the agreed scope, saved results and current files. It flags changes it can’t account for, checks that tests still apply and picks up unfinished work. Deferred tasks stay on hold.
 
 - **Status** · 🟢 Setup or ongoing notes · 🔵 Limited recording · 🟠 Something went wrong. If you’re unsure whether the skill ran, mention it explicitly.
 - **Local records** · `.project-manager/settings.json` holds your choices. `state.json` in that folder keeps progress and pending edits. `reviews/` holds editable copies on request. With one-off or chat-only permission, the review list stays in the conversation. Git ignores the folder by default. A fresh clone won’t bring your notes back. Cloud storage may sync them.
-- **Reminders** · By default, after three days without a review decision, Codex can offer a reminder when you return. If you put it off, it waits at least seven days before asking again.
+- **Reminders** · By default, after three days without a review decision, Project Manager can offer a reminder when you return. If you put it off, it waits at least seven days before asking again.
 - **Limits** · The skill runs when invoked. It can’t reconstruct unsaved conversations. To make changes on GitHub, sign in to the GitHub CLI (`gh`). Scheduled reminders need a scheduler. Both integrations have only been tested in simulation.
 
 ## Optional global rule
 
-For fewer missed calls, add this short rule to your personal Codex instructions. It tells Codex **when to use the skill**. It can still miss a request, so mention `$project-manager` directly if needed.
+If your AI tool supports personal instructions, you can add a short rule to tell the assistant **when to use the skill**. It can still miss a request, so invoke `project-manager` explicitly if needed.
 
 <details>
 <summary><strong>Show setup steps and the rule to copy</strong></summary>
 
-1. In Finder, press **⇧⌘G** and open `~/.codex/`, or your `CODEX_HOME` if you use a custom location.
-2. Open or create `AGENTS.md`. If you have a non-empty `AGENTS.override.md`, [Codex reads that file first](https://developers.openai.com/codex/guides/agents-md/). Edit that one instead.
-3. Back up the file. Append **one language version** below, keep your existing instructions and start a new chat.
+1. Open your AI tool’s personal or global instructions.
+2. If your tool uses an instructions file, open or create it in the location it specifies. Adapt `$project-manager` in the rule below to your tool’s invocation syntax.
+3. Back up your instructions. Append **one language version** below, keep your existing instructions and start a new chat.
 
 ```markdown
 ## Project management
@@ -182,13 +182,13 @@ Try asking “Where did we get to?” in a managed project. Look for the branch 
 
 ## 简体中文
 
-[English ↑](#project-manager-for-codex) · [快速开始](#快速开始) · [项目文件](#项目进度和文档存在哪里) · [使用示例](#日常使用示例) · [可选全局规则](#可选全局规则)
+[English ↑](#project-manager) · [快速开始](#快速开始) · [项目文件](#项目进度和文档存在哪里) · [使用示例](#日常使用示例) · [可选全局规则](#可选全局规则)
 
-**Project Manager 是一个面向个人开发者的 AI 项目管理助手。** 你提出想法、做关键决策、验收成果。Codex 在协助你写代码的同时，帮你规划和创建项目、跟进任务、记录开发过程、更新项目文档。
+**Project Manager 是一个面向个人开发者的 AI 项目管理助手。** 你提出想法、做关键决策、验收成果。助手在协助你写代码的同时，帮你规划和创建项目、跟进任务、记录开发过程、更新项目文档。
 
 > **你**　“这两周我在忙另一个项目，上次做到哪儿了？”
 >
-> **Codex**　“导入时已经能跳过重复行。小文件测试通过了，整批数据还没试过。你上次暂缓了进度条，建议接下来先验证整批导入。”
+> **助手**　“导入时已经能跳过重复行。小文件测试通过了，整批数据还没试过。你上次暂缓了进度条，建议接下来先验证整批导入。”
 
 开启持续记录后，换个聊天也能接着做。以后整理作品集或准备面试，还能从这些记录里找出当时遇到的难题、为什么这样解决、怎样验证，以及你亲自做了什么。
 
@@ -207,15 +207,15 @@ Try asking “Where did we get to?” in a managed project. Look for the branch 
 
 ### 快速开始
 
-在 Mac 上需要 Codex 和 Python 3.9 或更高版本。Skill 只用 Python 标准库。新建 Python 项目用 `uv` 和独立的 `.venv`，网页模板用 Node.js。接手已有项目沿用原来的环境和工具。
+在 Mac 上需要 Python 3.9 或更高版本，以及能加载 [Agent Skills](https://agentskills.io/home)、读写项目文件并运行本地脚本的 AI 助手。Skill 只用 Python 标准库。新建 Python 项目用 `uv` 和独立的 `.venv`，网页模板用 Node.js。接手已有项目沿用原来的环境和工具。
 
 1. 在 GitHub 点击 **Code → Download ZIP**。解压后找到内层的 `project-manager` 文件夹，里面有 `SKILL.md`、`agents/`、`references/` 和 `scripts/`。
-2. 打开「终端」运行 `mkdir -p ~/.agents/skills`。在访达按 **⇧⌘G**，输入 `~/.agents/skills/`，把整个 `project-manager` 文件夹复制进去。[查看 Codex 的安装目录说明](https://developers.openai.com/codex/skills/)
-3. 在 Codex 打开项目目录，新建聊天。输入 `$`，选中 `project-manager`，再写你想做的事。列表里找不到时，重启 Codex 再试。
+2. 按所用 AI 工具的说明安装整个 `project-manager` 文件夹。如果工具使用 `~/.agents/skills/`，在终端运行 `mkdir -p ~/.agents/skills`，再在访达按 **⇧⌘G**，输入 `~/.agents/skills/`，把文件夹复制进去。
+3. 在 AI 工具中打开项目目录，新建聊天，选择或点名使用 `project-manager`，再写你想做的事。如果找不到这个 Skill，重启工具再试。
 
-如果 Codex 已经能识别装在 `~/.codex/skills/` 的版本，就不用再装一份。升级前先备份旧版。
+如果 AI 助手已经能识别这个 Skill，就不用再装一份。升级前先备份旧版。
 
-**不改全局规则也能用。** 开始新任务或换个聊天时，在请求前加上 `$project-manager`，后续按正常对话回复即可。只靠自动识别可能漏掉小改动，经常用可以加一条[可选全局规则](#可选全局规则)。
+**不改全局规则也能用。** 开始新任务或换个聊天时，明确调用这个 Skill。下文用 `$project-manager` 举例，如果你的工具使用其他调用方式，请按实际用法替换。后续按正常对话回复即可。只靠自动识别可能漏掉小改动，经常用可以加一条[可选全局规则](#可选全局规则)。
 
 | 想做什么 | 可以直接这样说 |
 | --- | --- |
@@ -266,7 +266,7 @@ flowchart LR
 
 以开启持续记录的项目为例。临近收尾，助手判断已达到约定要求时，会汇报结果并问一次。
 
-> **Codex**　“Excel 导出的 12 项测试都通过了，包括中文文件名。结果已保存在本地。这次开发可以算完成了吗？确认后，我会整理文档更新清单供你审核。”
+> **助手**　“Excel 导出的 12 项测试都通过了，包括中文文件名。结果已保存在本地。这次开发可以算完成了吗？确认后，我会整理文档更新清单供你审核。”
 
 还要改就接着调试，先不整理。**你确认完成后，助手会直接整理清单**，不用再说一次“帮我整理”。如果你已经明确说开发完成，也不会重复问。正式文件要等你看过具体内容、批准后才会改。
 
@@ -290,7 +290,7 @@ flowchart LR
 
 > **你**　“订单优惠后满 100 元免运费。”
 >
-> **Codex**　“我会让购物车和结账页按同一规则计算。优惠后 99.99 元仍收运费，刚好 100 元免运费，两处都要验证。退款规则保持不变。可以开始吗？”
+> **助手**　“我会让购物车和结账页按同一规则计算。优惠后 99.99 元仍收运费，刚好 100 元免运费，两处都要验证。退款规则保持不变。可以开始吗？”
 
 三种模式都会先等你确认。范围内的调试和复测不用反复问，范围变化时再确认。
 
@@ -298,17 +298,17 @@ flowchart LR
 
 > **你**　“第一阶段还差多少？”
 >
-> **Codex**　“6 项任务里你已验收 4 项。密码重置可以试用了，邮件发送还缺一个测试账号。建议先验收密码重置。”
+> **助手**　“6 项任务里你已验收 4 项。密码重置可以试用了，邮件发送还缺一个测试账号。建议先验收密码重置。”
 
 **验收里程碑**
 
 > **你**　“文件上传可以验收了吗？”
 >
-> **Codex**　“正常文件能上传，不支持的格式也能拦截。日志显示上传 100 MB 文件会超时，手机浏览器还没测。”
+> **助手**　“正常文件能上传，不支持的格式也能拦截。日志显示上传 100 MB 文件会超时，手机浏览器还没测。”
 
 **准备一次提交**
 
-> **Codex**　“准备在 `main` 分支提交 `login.html` 和 `tests/login.test.js`，标题是‘修复登录表单的姓名字段’，不包含样例数据。文件范围或文案需要调整吗？”
+> **助手**　“准备在 `main` 分支提交 `login.html` 和 `tests/login.test.js`，标题是‘修复登录表单的姓名字段’，不包含样例数据。文件范围或文案需要调整吗？”
 
 提交信息、标签和发布说明都能先改再确认。建仓、提交、推送、打标签和发布分别授权。
 
@@ -316,7 +316,7 @@ flowchart LR
 
 > **你**　“预约系统里有什么值得在面试时讲？”
 >
-> **Codex**　“可以讲怎么避免重复预约。测试显示两人同时预订最后一个座位时，只有一人成功。你负责的是设计锁定规则、编写测试，还是审核 AI 生成的代码？”
+> **助手**　“可以讲怎么避免重复预约。测试显示两人同时预订最后一个座位时，只有一人成功。你负责的是设计锁定规则、编写测试，还是审核 AI 生成的代码？”
 
 **定期复盘**　可以让助手按天、周或月汇总成果、技术取舍和遗留问题。日报、周报和月报默认只在聊天里展示。想留作审核时，说“加入待审清单”即可。
 
@@ -331,14 +331,14 @@ flowchart LR
 
 ### 可选全局规则
 
-想减少漏调用，可以在个人 Codex 配置里加一条规则，只提醒 Codex **什么时候调用 Skill**。加了也可能漏掉个别请求，遇到这种情况仍可直接输入 `$project-manager`。
+如果所用的 AI 工具支持个人全局规则，可以加一条规则，只提醒助手**什么时候调用 Skill**。加了也可能漏掉个别请求，遇到这种情况仍可手动调用 `project-manager`。
 
 <details>
 <summary><strong>展开查看添加步骤和可复制的规则</strong></summary>
 
-1. 在访达按 **⇧⌘G**，打开 `~/.codex/`。如果自定义了 `CODEX_HOME`，就打开对应目录。
-2. 找到 `AGENTS.md`，没有就新建。如果已有非空的 `AGENTS.override.md`，[Codex 会优先读取它](https://developers.openai.com/codex/guides/agents-md/)，请改这个文件。
-3. 备份原文件，保留原有内容，把下面这段追加到末尾。**中英文选一版即可。** 保存后新建聊天。
+1. 打开 AI 工具的个人指令或全局规则设置。
+2. 如果工具使用配置文件，按它指定的路径打开或新建文件。将下方的 `$project-manager` 换成该工具支持的调用写法。
+3. 备份原有规则，保留原有内容，把下面这段追加到末尾。**中英文选一版即可。** 保存后新建聊天。
 
 ```markdown
 ## 项目开发与管理
